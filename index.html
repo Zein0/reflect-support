@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reflect — Support & Privacy</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0A0A0A;
+            --bg-card: #141414;
+            --bg-elevated: #1C1C1C;
+            --border: #2A2A2A;
+            --primary: #E8D5B7;
+            --primary-dim: #A89070;
+            --text: #F0F0F0;
+            --text-secondary: #888888;
+            --text-muted: #444444;
+            --premium: #C9A84C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            padding: 1.2rem 0;
+        }
+
+        nav .nav-container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.75rem;
+            font-weight: 400;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* MAIN CONTENT */
+        main {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 5rem 0 4rem;
+            animation: fadeInDown 0.8s ease 0.1s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 400;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero .tagline {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: rgba(232, 213, 183, 0.08);
+            border: 1px solid var(--primary-dim);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary-dim), transparent);
+            margin-top: 2rem;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 4rem 0;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        section h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2rem, 6vw, 2.5rem);
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+            font-weight: 400;
+        }
+
+        section > p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        /* SUPPORT SECTION */
+        #support .intro {
+            margin-bottom: 2.5rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1.25rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: var(--bg-card);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: var(--primary-dim);
+        }
+
+        .faq-question {
+            padding: 1.25rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background-color 0.3s ease;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .faq-question:hover {
+            background-color: rgba(232, 213, 183, 0.04);
+        }
+
+        .faq-toggle {
+            font-size: 1.2rem;
+            color: var(--primary);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+            margin-left: 1rem;
+        }
+
+        .faq-item.open .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            background-color: rgba(0, 0, 0, 0.3);
+            color: var(--text-secondary);
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 500px;
+            padding: 1.25rem;
+            padding-top: 0;
+        }
+
+        .faq-answer p {
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* CONTACT BOX */
+        .contact-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .contact-box p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .email-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            background-color: var(--primary);
+            color: var(--bg);
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            gap: 0.5rem;
+        }
+
+        .email-button:hover {
+            background-color: var(--premium);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(201, 168, 76, 0.2);
+        }
+
+        /* PRIVACY SECTION */
+        #privacy h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.35rem;
+            color: var(--primary);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+            letter-spacing: -0.3px;
+        }
+
+        #privacy h3:first-of-type {
+            margin-top: 0;
+        }
+
+        #privacy p {
+            color: var(--text-secondary);
+            margin-bottom: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .privacy-intro {
+            font-size: 1.05rem;
+            color: var(--text);
+            margin-bottom: 2rem;
+        }
+
+        /* BULLET POINTS */
+        .bullet-list {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .bullet-list li {
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.8;
+        }
+
+        .bullet-list li::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 3rem 0;
+            text-align: center;
+            margin-top: 4rem;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .footer-content {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-divider {
+            color: var(--text-muted);
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            nav .nav-container {
+                padding: 0 16px;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                padding: 3rem 0 2.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero .tagline {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 3rem 0;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+            }
+
+            .faq-question {
+                padding: 1rem;
+                font-size: 0.95rem;
+            }
+
+            .faq-answer {
+                padding: 1rem !important;
+                padding-top: 0 !important;
+            }
+
+            .contact-box {
+                padding: 1.5rem;
+            }
+
+            #privacy h3 {
+                font-size: 1.2rem;
+            }
+
+            main {
+                padding: 0 16px;
+            }
+        }
+
+        /* SMOOTH TRANSITIONS */
+        a, button {
+            transition: all 0.3s ease;
+        }
+
+        /* UTILITY - FADE IN ON LOAD */
+        @keyframes stagger {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Reflect</div>
+            <ul class="nav-links">
+                <li><a onclick="scrollToSection('support')">Support</a></li>
+                <li><a onclick="scrollToSection('privacy')">Privacy Policy</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <h1>Reflect</h1>
+            <p class="tagline">One question. One answer. Every day.</p>
+            <div class="badge">Available on the App Store</div>
+            <div class="divider"></div>
+        </section>
+
+        <!-- SUPPORT SECTION -->
+        <section id="support">
+            <h2>Support</h2>
+            <p class="intro">Need help with Reflect? We're here for you. Check the FAQs below or reach out directly.</p>
+
+            <!-- FAQ ACCORDION -->
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How do I cancel my subscription?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Open the Settings app on your iPhone → tap your Apple ID at the top → Subscriptions → Reflect → Cancel Subscription. Cancellation takes effect at the end of your current billing period.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can I restore my purchases on a new device?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes. Go to Settings in the Reflect app and tap "Restore Purchases". Your premium access will be restored as long as you're signed in with the same Apple ID.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Why did I lose my journal entries?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Reflect stores all data locally on your device for privacy reasons. If you deleted the app or got a new device without restoring from backup, entries cannot be recovered. We recommend keeping iCloud device backups enabled.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How do I turn off daily reminders?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Go to Settings inside Reflect and tap on "Daily Reminder" to adjust or disable your notification time.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Is my journal data private?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes — completely. All your entries are stored only on your device. We have no servers that store your personal journal content.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>The app is not working correctly. What should I do?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Try force-closing the app and reopening it. If the issue persists, delete and reinstall Reflect (note: this will erase local data). If the problem continues, email us at ahmadalzein666@hotmail.com</p>
+                </div>
+            </div>
+
+            <!-- CONTACT BOX -->
+            <div class="contact-box">
+                <p>Still need help? We usually respond within 24 hours.</p>
+                <a href="mailto:ahmadalzein666@hotmail.com" class="email-button">Email Support →</a>
+            </div>
+        </section>
+
+        <!-- PRIVACY POLICY SECTION -->
+        <section id="privacy">
+            <h2>Privacy Policy</h2>
+            <p class="privacy-intro" style="color: var(--text-muted); font-size: 0.9rem;">Last updated: March 8, 2026</p>
+
+            <p class="privacy-intro">Reflect ("we", "our", or "the app") is a personal daily journal application. Your privacy is our highest priority. This policy explains what information we handle and how.</p>
+
+            <h3>1. Data We Collect</h3>
+            <p>Reflect is designed to keep your journal entirely private. By default, we collect and store virtually nothing about you.</p>
+            <p>The following data is stored only on your device using Apple's local storage:</p>
+            <ul class="bullet-list">
+                <li>Your journal entries (questions and answers)</li>
+                <li>Your current and longest streak counts</li>
+                <li>Your reminder notification preferences</li>
+                <li>Your subscription status (cached locally)</li>
+            </ul>
+            <p>None of this data is ever transmitted to our servers, because we don't operate any servers that store personal data.</p>
+
+            <h3>2. Subscription & Payments</h3>
+            <p>If you purchase Reflect Premium, your payment is processed entirely by Apple through the App Store. We never see or store your payment card details.</p>
+            <p>We use RevenueCat, a third-party subscription management service, to verify your subscription status. RevenueCat receives a pseudonymous identifier associated with your App Store account to confirm entitlement. No journal content is shared with RevenueCat. You can review RevenueCat's privacy policy at revenuecat.com/privacy.</p>
+
+            <h3>3. Notifications</h3>
+            <p>If you enable daily reminders, Reflect schedules local push notifications on your device. These notifications are generated and delivered entirely on-device. No notification data or content is sent to external servers.</p>
+
+            <h3>4. Analytics & Tracking</h3>
+            <p>Reflect does not use any analytics tools, tracking SDKs, or advertising identifiers. We do not track your behavior within the app, sell your data to third parties, or participate in any cross-app tracking.</p>
+
+            <h3>5. Data Security</h3>
+            <p>Your journal entries are stored in your device's local storage, protected by your device's built-in security features (passcode, Face ID, Touch ID). We recommend keeping your device secure.</p>
+            <p>If you delete the app, all local data — including every journal entry — is permanently erased from your device. There is no cloud backup unless you use Apple's iCloud device backup, which is governed by Apple's own privacy policy.</p>
+
+            <h3>6. Children's Privacy</h3>
+            <p>Reflect is not directed to children under the age of 13. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us so we can take appropriate action.</p>
+
+            <h3>7. Your Rights</h3>
+            <p>Since all data is stored locally on your device, you have full control at all times. You can:</p>
+            <ul class="bullet-list">
+                <li>Delete individual journal entries from within the app</li>
+                <li>Delete all data by uninstalling the app</li>
+                <li>Disable notifications in device Settings at any time</li>
+                <li>Cancel your subscription through your App Store account settings</li>
+            </ul>
+
+            <h3>8. Changes to This Policy</h3>
+            <p>We may update this Privacy Policy from time to time. When we do, we will update the "Last updated" date at the top of this page and, where appropriate, notify you in-app. Continued use of Reflect after changes constitutes your acceptance of the updated policy.</p>
+
+            <h3>9. Contact Us</h3>
+            <p>If you have any questions about this Privacy Policy, please contact us at:</p>
+            <p style="color: var(--primary); font-weight: 500;">ahmadalzein666@hotmail.com</p>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text">© 2026 Reflect — Daily Journal. All rights reserved.</p>
+            <div class="footer-links">
+                <a onclick="scrollToSection('support')">Support</a>
+                <span class="footer-divider">|</span>
+                <a onclick="scrollToSection('privacy')">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- VANILLA JS -->
+    <script>
+        // FAQ Accordion Toggle
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            faqItem.classList.toggle('open');
+        }
+
+        // Smooth Scroll Navigation
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Prevent scroll when clicking nav links
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const text = link.textContent.trim();
+                if (text === 'Support') {
+                    scrollToSection('support');
+                } else if (text === 'Privacy Policy') {
+                    scrollToSection('privacy');
+                }
+            });
+        });
+
+        // Same for footer links
+        document.querySelectorAll('.footer-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const text = link.textContent.trim();
+                if (text === 'Support') {
+                    scrollToSection('support');
+                } else if (text === 'Privacy Policy') {
+                    scrollToSection('privacy');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
